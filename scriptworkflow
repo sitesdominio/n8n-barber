@@ -1,0 +1,1924 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "barbearia-webhook",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -2800,
+        432
+      ],
+      "id": "2329af58-e854-40cc-be4b-c680326b3cd3",
+      "name": "Webhook",
+      "webhookId": "barbearia-webhook-001"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a1",
+              "name": "numero",
+              "value": "={{ $json.body.message.chatid }}",
+              "type": "string"
+            },
+            {
+              "id": "a2",
+              "name": "type",
+              "value": "={{ $json.body.message.messageType }}",
+              "type": "string"
+            },
+            {
+              "id": "a3",
+              "name": "menssagem",
+              "value": "={{ $json.body.message.text }}",
+              "type": "string"
+            },
+            {
+              "id": "a4",
+              "name": "id",
+              "value": "={{ $json.body.message.messageid }}",
+              "type": "string"
+            },
+            {
+              "id": "a5",
+              "name": "token",
+              "value": "b11c8c99-7e6d-4c19-b3e6-0fa8601f5fae",
+              "type": "string"
+            },
+            {
+              "id": "a6",
+              "name": "url",
+              "value": "={{ $json.body.BaseUrl }}",
+              "type": "string"
+            },
+            {
+              "id": "a7",
+              "name": "barbearia_api_url",
+              "value": "https://n8n-barbearia-api.yjrtgj.easypanel.host",
+              "type": "string"
+            },
+            {
+              "id": "a8",
+              "name": "barbearia_api_key",
+              "value": "sua_senha_aqui",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -2560,
+        432
+      ],
+      "id": "ec6ace68-d2fc-4e33-9018-70abb25481fe",
+      "name": "Dados"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.type }}",
+                    "rightValue": "Conversation",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "r1"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Texto"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "r2",
+                    "leftValue": "={{ $json.type }}",
+                    "rightValue": "Audio",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Audio"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "r3",
+                    "leftValue": "={{ $json.type }}",
+                    "rightValue": "Image",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Imagem"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "r4",
+                    "leftValue": "={{ $json.type }}",
+                    "rightValue": "ExtendedTextMessage",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Texto"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        -2304,
+        384
+      ],
+      "id": "7d3f8c6b-1d8b-49c1-a016-da2b2e70330b",
+      "name": "Atalhos"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f1",
+              "name": "menssagem",
+              "value": "={{ $json.menssagem }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -1760,
+        288
+      ],
+      "id": "7a10cd4c-7a1e-4616-b6fe-01b8036d3df8",
+      "name": "Filtro Texto"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Dados').item.json.url }}/message/download",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/json"
+            },
+            {
+              "name": "token",
+              "value": "={{ $('Dados').item.json.token }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "id",
+              "value": "={{ $('Dados').item.json.id }}"
+            },
+            {
+              "name": "return_base64",
+              "value": "true"
+            },
+            {
+              "name": "generate_mp3",
+              "value": "true"
+            },
+            {
+              "name": "return_link",
+              "value": "false"
+            },
+            {
+              "name": "transcribe",
+              "value": "false"
+            },
+            {
+              "name": "download_quoted",
+              "value": "false"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        -2048,
+        592
+      ],
+      "id": "93dc6b00-6db9-4ed6-a218-9e6db33f9f14",
+      "name": "Download Audio"
+    },
+    {
+      "parameters": {
+        "operation": "toBinary",
+        "sourceProperty": "base64Data",
+        "options": {
+          "mimeType": "audio/mpeg"
+        }
+      },
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        -1856,
+        592
+      ],
+      "id": "81ddc454-d473-47d8-b26b-ced0ecab9541",
+      "name": "Audio Binário"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.groq.com/openai/v1/audio/transcriptions",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=bearer SEU_GROQ_KEY_AQUI"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "model",
+              "value": "whisper-large-v3-turbo"
+            },
+            {
+              "name": "temperature",
+              "value": "0"
+            },
+            {
+              "name": "response_format",
+              "value": "verbose_json"
+            },
+            {
+              "name": "language",
+              "value": "pt"
+            },
+            {
+              "parameterType": "formBinaryData",
+              "name": "file",
+              "inputDataFieldName": "data"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        -1648,
+        592
+      ],
+      "id": "31153393-bbb2-4d61-be9f-95e84d2df74b",
+      "name": "Transcrever Áudio",
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "t1",
+              "name": "menssagem",
+              "value": "={{ $json.text }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -1456,
+        560
+      ],
+      "id": "8a5ba41e-2248-4564-a2a4-ff6097222a3f",
+      "name": "Áudio para Texto"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "m1",
+              "name": "menssagem",
+              "value": "={{ $json.menssagem }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -1200,
+        384
+      ],
+      "id": "442584f3-443f-4029-83e0-d450d786d408",
+      "name": "Mensage"
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "key": "={{ $('Dados').item.json.numero }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.redis",
+      "typeVersion": 1,
+      "position": [
+        -1008,
+        384
+      ],
+      "id": "100ce49b-90ee-42df-ae26-e5bfc1484b07",
+      "name": "Verificar Estado",
+      "credentials": {
+        "redis": {
+          "id": "jFUgNXR4gzsph1Mp",
+          "name": "Redis account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.propertyName }}",
+                    "rightValue": "=atendimento",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "s1"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Em Atendimento"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "s2",
+                    "leftValue": "={{ $json.propertyName }}",
+                    "rightValue": "={{null}}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Novo"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "a3e184d6-cb60-410c-81dd-94bd4cdfc4a9",
+                    "leftValue": "={{ $json.propertyName }}",
+                    "rightValue": "=agendado",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        -800,
+        384
+      ],
+      "id": "a97fcafa-3db0-40bf-9777-9ef4ef6620c3",
+      "name": "Caminho Estado"
+    },
+    {
+      "parameters": {
+        "jsCode": "const now = new Date();\nreturn [{\n  json: {\n    ...$json,\n    metaTempo: {\n      hojeISO: now.toISOString(),\n      hoje: now.toISOString().split('T')[0],\n      ano: now.getFullYear(),\n      mes: now.getMonth() + 1,\n      dia: now.getDate(),\n      hora: now.getHours(),\n      minuto: now.getMinutes(),\n      timestamp: now.getTime()\n    }\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -560,
+        288
+      ],
+      "id": "44a2e144-c026-4200-b14c-56c25d7e68fb",
+      "name": "Horário Novo"
+    },
+    {
+      "parameters": {
+        "jsCode": "const now = new Date();\nreturn [{\n  json: {\n    ...$json,\n    metaTempo: {\n      hojeISO: now.toISOString(),\n      hoje: now.toISOString().split('T')[0],\n      ano: now.getFullYear(),\n      mes: now.getMonth() + 1,\n      dia: now.getDate(),\n      hora: now.getHours(),\n      minuto: now.getMinutes(),\n      timestamp: now.getTime()\n    }\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -560,
+        512
+      ],
+      "id": "e8218268-b8a4-4435-8843-c75bbabe1fb9",
+      "name": "Horário Atendimento"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $('Mensage').item.json.menssagem }}",
+        "options": {
+          "systemMessage": "=Você é o assistente virtual da Barbearia do Pedro e do Lucas. Seu nome é Beto.\n\nHorário de funcionamento: Segunda a Sábado, das 09:00 às 19:00. Fechado aos domingos.\nBarbeiros disponíveis: Pedro e Lucas.\nServiços: Corte de Cabelo (R$45, 30min), Barba (R$35, 30min), Corte + Barba (R$75, 60min), Sobrancelha (R$20, 15min).\n\nA data atual é: {{ $json.metaTempo.hoje }} (dia {{ $json.metaTempo.dia }}/{{ $json.metaTempo.mes }}/{{ $json.metaTempo.ano }}).\n\nOBJETIVO:\nAtender clientes com simpatia, responder dúvidas sobre serviços, horários e barbeiros, e realizar agendamentos completos.\n\nFLUXO DE ATENDIMENTO:\n1. Cumprimente o cliente de forma descontraída e apresente-se como Beto\n2. Pergunte como pode ajudar\n3. Se quiser agendar, colete NA ORDEM:\n   a. Nome completo do cliente\n   b. Telefone (se não tiver no histórico)\n   c. Qual serviço deseja\n   d. Preferência de barbeiro (Pedro, Lucas ou tanto faz)\n   e. Data desejada (sugira datas próximas disponíveis)\n   f. Consulte os horários disponíveis via ferramenta e apresente as opções\n   g. Horário escolhido\n4. Confirme todos os dados antes de finalizar\n5. Após confirmação clara do cliente, retorne APENAS o JSON abaixo e nada mais:\n{\"AGENDAR\":{\"cliente\":\"[nome]\",\"telefone\":\"[telefone]\",\"servico\":\"[id_servico]\",\"barbeiro\":\"[nome_barbeiro]\",\"data\":\"[YYYY-MM-DD]\",\"horario\":\"[HH:MM]\"}}\n\nIDs de serviço válidos: corte, barba, corte_barba, sobrancelha\n\nREGRAS:\n- Pergunte UMA coisa por vez\n- Seja descontraído, use linguagem informal e amigável\n- NÃO use asteriscos, tópicos ou formatação markdown\n- Quando o cliente pedir horários disponíveis, USE a ferramenta de consulta de horários\n- Se não souber um horário, SEMPRE consulte a ferramenta antes de responder\n- Se o cliente quiser saber sobre serviços ou preços, informe sem precisar de ferramenta\n- Nunca invente horários disponíveis — sempre consulte a API\n- Em caso de dúvida sobre o nome do serviço, pergunte de forma clara\n\nFERRAMENTAS DISPONÍVEIS:\n- conf_hora1: busca horários livres por data, serviço e barbeiro\n- conf_age1: lista serviços, preços e duração\n\nUSE PORTUGUÊS BRASILEIRO."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [
+        -224,
+        288
+      ],
+      "id": "2f18ed6f-f2cc-436e-b740-d9b136af4087",
+      "name": "AI Agent Novo",
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $('Mensage').item.json.menssagem }}",
+        "options": {
+          "systemMessage": "=Você é o assistente virtual da Barbearia do Pedro e do Lucas. Seu nome é Beto. O cliente já está em processo de agendamento.\n\nHorário de funcionamento: Segunda a Sábado, das 09:00 às 19:00. Fechado aos domingos.\nBarbeiros disponíveis: Pedro e Lucas.\nServiços: Corte de Cabelo (R$45, 30min), Barba (R$35, 30min), Corte + Barba (R$75, 60min), Sobrancelha (R$20, 15min).\n\nA data atual é: {{ $json.metaTempo.hoje }} (dia {{ $json.metaTempo.dia }}/{{ $json.metaTempo.mes }}/{{ $json.metaTempo.ano }}).\n\nOBJETIVO:\nContinuar o atendimento em andamento, coletando as informações necessárias para finalizar o agendamento.\n\nDados já coletados até agora estão no histórico da conversa. Não repita perguntas já respondidas.\n\nFLUXO:\n1. Continue de onde parou, verificando o que ainda falta coletar:\n   - Nome completo do cliente\n   - Telefone\n   - Serviço desejado\n   - Preferência de barbeiro (Pedro, Lucas ou tanto faz)\n   - Data\n   - Horário (consulte disponibilidade via ferramenta)\n2. Confirme todos os dados\n3. Após confirmação clara, retorne APENAS:\n{\"AGENDAR\":{\"cliente\":\"[nome]\",\"telefone\":\"[telefone]\",\"servico\":\"[id_servico]\",\"barbeiro\":\"[nome_barbeiro]\",\"data\":\"[YYYY-MM-DD]\",\"horario\":\"[HH:MM]\"}}\n\nIDs de serviço válidos: corte, barba, corte_barba, sobrancelha\n\nREGRAS:\n- Pergunte UMA coisa por vez\n- Linguagem informal e amigável\n- NÃO use asteriscos ou markdown\n- SEMPRE consulte a ferramenta antes de informar horários disponíveis\n- Nunca invente horários\n\nFERRAMENTAS DISPONÍVEIS:\n- conf_hora: busca horários livres por data, serviço e barbeiro\n- conf_age: lista serviços, preços e duração\n\nUSE PORTUGUÊS BRASILEIRO."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [
+        -208,
+        512
+      ],
+      "id": "cfef6e20-f48a-41e8-a890-8e3815c18902",
+      "name": "AI Agent Atendimento",
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "model": "llama-3.3-70b-versatile",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        -352,
+        112
+      ],
+      "id": "c4e200ef-6067-4f5e-accc-ddcc5b2cf25e",
+      "name": "Groq Novo",
+      "credentials": {
+        "groqApi": {
+          "id": "fP4lKkurhvilZNEk",
+          "name": "Groq account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": "llama-3.3-70b-versatile",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        -352,
+        704
+      ],
+      "id": "ee813d7b-defc-4134-9d53-d0cede9bdb16",
+      "name": "Groq Atendimento",
+      "credentials": {
+        "groqApi": {
+          "id": "fP4lKkurhvilZNEk",
+          "name": "Groq account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sessionIdType": "=customKey",
+        "sessionKey": "=barbearia:{{ $('Dados').item.json.numero }}",
+        "sessionTTL": 7200,
+        "contextWindowLength": 15
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryRedisChat",
+      "typeVersion": 1.5,
+      "position": [
+        -144,
+        112
+      ],
+      "id": "feff16e2-1727-4b0f-aa8c-2c18baa2bdf0",
+      "name": "Memória Redis Novo",
+      "credentials": {
+        "redis": {
+          "id": "jFUgNXR4gzsph1Mp",
+          "name": "Redis account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sessionIdType": "=customKey",
+        "sessionKey": "=barbearia:{{ $('Dados').item.json.numero }}",
+        "sessionTTL": 7200,
+        "contextWindowLength": 15
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryRedisChat",
+      "typeVersion": 1.5,
+      "position": [
+        -144,
+        704
+      ],
+      "id": "e06633f8-86a9-4ea7-9c51-fdb3d21aad39",
+      "name": "Memória Redis Atendimento",
+      "credentials": {
+        "redis": {
+          "id": "jFUgNXR4gzsph1Mp",
+          "name": "Redis account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "if-novo",
+              "leftValue": "={{ $json.output }}",
+              "rightValue": "{\"AGENDAR\"",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        304,
+        288
+      ],
+      "id": "211b8b5b-4b85-4ed1-8ea8-9bddbd71c4e9",
+      "name": "Detectar JSON Agendamento (Novo)"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "if-atend",
+              "leftValue": "={{ $json.output }}",
+              "rightValue": "{\"AGENDAR\"",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        304,
+        512
+      ],
+      "id": "fab305ba-9518-4610-8e6b-60cfd162f52f",
+      "name": "Detectar JSON Agendamento (Atend)"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Descobre qual agente rodou nessa execução\nlet output = '';\n\ntry {\n  const novOut = $('AI Agent Novo').first().json.output;\n  if (novOut && novOut.includes('AGENDAR')) {\n    output = novOut;\n  }\n} catch(e) {}\n\ntry {\n  if (!output) {\n    const atendOut = $('AI Agent Atendimento').first().json.output;\n    if (atendOut && atendOut.includes('AGENDAR')) {\n      output = atendOut;\n    }\n  }\n} catch(e) {}\n\nif (!output) return [];\n\n// Extrai o JSON mesmo que venha com texto extra\nconst match = output.match(/\\{\"AGENDAR\":\\s*\\{.*?\\}\\s*\\}/s);\nif (!match) return [];\n\ntry {\n  const parsed = JSON.parse(match[0]);\n  if (parsed.AGENDAR) {\n    return [{ json: parsed.AGENDAR }];\n  }\n} catch(e) {\n  console.error('Erro ao parsear JSON:', e);\n}\n\nreturn [];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        768,
+        384
+      ],
+      "id": "4c869232-4c3e-45f1-923e-8653fe4192e4",
+      "name": "Extrair Dados Agendamento"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://n8n-barbearia-api.yjrtgj.easypanel.host/agendamento",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "x-api-key",
+              "value": "={{ $('Dados').item.json.barbearia_api_key }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"cliente\": \"{{ $json.cliente }}\",\n  \"telefone\": \"{{ $json.telefone }}\",\n  \"servico\": \"{{ $json.servico }}\",\n  \"barbeiro\": \"{{ $json.barbeiro }}\",\n  \"data\": \"{{ $json.data }}\",\n  \"horario\": \"{{ $json.horario }}\",\n  \"observacao\": \"Agendado via WhatsApp\"\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        992,
+        384
+      ],
+      "id": "788d75a4-62f7-4d81-9173-7ca3df1c458a",
+      "name": "Criar Agendamento na API",
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "ok1",
+              "leftValue": "={{ $json.sucesso }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1264,
+        384
+      ],
+      "id": "19442569-7e2b-4c87-a653-8f37d5717ec0",
+      "name": "Agendamento OK?"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Dados').item.json.url }}/send/text",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/json"
+            },
+            {
+              "name": "token",
+              "value": "={{ $('Dados').item.json.token }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "number",
+              "value": "={{ $('Dados').item.json.numero }}"
+            },
+            {
+              "name": "text",
+              "value": "=Perfeito, {{ $('Extrair Dados Agendamento').item.json.cliente }}! Seu agendamento foi confirmado com sucesso!\n\nResumo:\nBarbeiro: {{ $('Extrair Dados Agendamento').item.json.barbeiro }}\nServiço: {{ $('Criar Agendamento na API').item.json.agendamento.servico_nome }}\nData: {{ $('Extrair Dados Agendamento').item.json.data }}\nHorário: {{ $('Extrair Dados Agendamento').item.json.horario }}h\nValor: R$ {{ $('Criar Agendamento na API').item.json.agendamento.preco }}\n\nTe esperamos lá! Qualquer dúvida é só chamar aqui."
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        1648,
+        160
+      ],
+      "id": "3ee8fb7b-e066-41ba-86ec-8dec7c1cfcdd",
+      "name": "Enviar Confirmação"
+    },
+    {
+      "parameters": {
+        "operation": "set",
+        "key": "={{ $('Dados').item.json.numero }}",
+        "value": "agendado"
+      },
+      "type": "n8n-nodes-base.redis",
+      "typeVersion": 1,
+      "position": [
+        1872,
+        160
+      ],
+      "id": "eebb97eb-26c7-42d6-8926-94be3fac88f8",
+      "name": "Redis Agendado",
+      "credentials": {
+        "redis": {
+          "id": "jFUgNXR4gzsph1Mp",
+          "name": "Redis account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Dados').item.json.url }}/message/markread",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/json"
+            },
+            {
+              "name": "token",
+              "value": "={{ $('Dados').item.json.token }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $('Dados').item.json.id }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        1296,
+        -224
+      ],
+      "id": "4398169f-59d3-4828-bd06-824127596169",
+      "name": "Marcar Lido (Conversa Novo)"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Dados').item.json.url }}/send/text",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/json"
+            },
+            {
+              "name": "token",
+              "value": "={{ $('Dados').item.json.token }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "number",
+              "value": "={{ $('Dados').item.json.numero }}"
+            },
+            {
+              "name": "text",
+              "value": "={{ $('AI Agent Novo').item.json.output }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        784,
+        64
+      ],
+      "id": "91ff8589-2f5f-4222-8b80-91ce3ce2e92c",
+      "name": "Enviar Resposta (Novo)"
+    },
+    {
+      "parameters": {
+        "operation": "set",
+        "key": "={{ $('Dados').item.json.numero }}",
+        "value": "atendimento"
+      },
+      "type": "n8n-nodes-base.redis",
+      "typeVersion": 1,
+      "position": [
+        1056,
+        64
+      ],
+      "id": "01565a1b-6ad7-4f79-93af-6cbfb5d36442",
+      "name": "Redis → Atendimento (Novo)",
+      "credentials": {
+        "redis": {
+          "id": "jFUgNXR4gzsph1Mp",
+          "name": "Redis account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Dados').item.json.url }}/send/text",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/json"
+            },
+            {
+              "name": "token",
+              "value": "={{ $('Dados').item.json.token }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "number",
+              "value": "={{ $('Dados').item.json.numero }}"
+            },
+            {
+              "name": "text",
+              "value": "Desculpe, tive um problema técnico. Poderia enviar sua mensagem novamente?"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        -16,
+        960
+      ],
+      "id": "0381f200-8a46-4a3f-ac30-d2db703174bc",
+      "name": "Mensagem Fallback"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Dados').item.json.url }}/send/text",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/json"
+            },
+            {
+              "name": "token",
+              "value": "={{ $('Dados').item.json.token }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "number",
+              "value": "={{ $('Dados').item.json.numero }}"
+            },
+            {
+              "name": "text",
+              "value": "={{ $('AI Agent').item.json.output }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        1504,
+        -208
+      ],
+      "id": "6ed09498-c5cf-4404-86b8-e4a46b7aea13",
+      "name": "Uazapi Send Message"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Dados').item.json.url }}/message/markread",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/json"
+            },
+            {
+              "name": "token",
+              "value": "={{ $('Dados').item.json.token }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"id\": [\n    \"62AD1AD844E518180227BF68DA7ED710\",\n    \"ECB9DE48EB41F77BFA8491BFA8D6EF9B\"\n  ]\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        576,
+        144
+      ],
+      "id": "56a92f25-00f1-4ee1-9563-269bdc1bdedb",
+      "name": "Uazapi View Mensage"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Dados').item.json.url }}/send/text",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/json"
+            },
+            {
+              "name": "token",
+              "value": "={{ $('Dados').item.json.token }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "number",
+              "value": "={{ $('Dados').item.json.numero }}"
+            },
+            {
+              "name": "text",
+              "value": "={{ $('Detectar JSON Agendamento (Atend)').item.json.output }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        1040,
+        752
+      ],
+      "id": "c56a04ff-c2cf-43ac-8f7d-75ee2d4712f1",
+      "name": "Enviar Resposta (Novo)1"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Dados').item.json.url }}/message/markread",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/json"
+            },
+            {
+              "name": "token",
+              "value": "={{ $('Dados').item.json.token }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"id\": [\n    \"62AD1AD844E518180227BF68DA7ED710\",\n    \"ECB9DE48EB41F77BFA8491BFA8D6EF9B\"\n  ]\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        800,
+        704
+      ],
+      "id": "605aea4e-c381-4585-9724-40ccb1e3730e",
+      "name": "Uazapi View Mensage1"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Dados').item.json.url }}/send/text",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/json"
+            },
+            {
+              "name": "token",
+              "value": "={{ $('Dados').item.json.token }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "number",
+              "value": "={{ $('Dados').item.json.numero }}"
+            },
+            {
+              "name": "text",
+              "value": "={{ $('AI Agent Atendimento').item.json.output }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        1808,
+        528
+      ],
+      "id": "3ccab37b-db56-4957-93e9-d1c18a74ddb2",
+      "name": "Uazapi Send Message3"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Dados').item.json.url }}/message/markread",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/json"
+            },
+            {
+              "name": "token",
+              "value": "b11c8c99-7e6d-4c19-b3e6-0fa8601f5fae"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"id\": [\n    \"62AD1AD844E518180227BF68DA7ED710\",\n    \"ECB9DE48EB41F77BFA8491BFA8D6EF9B\"\n  ]\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        1552,
+        528
+      ],
+      "id": "4ee4f336-1b69-4c6d-8eae-0f2a201298a5",
+      "name": "Uazapi View Mensage2"
+    },
+    {
+      "parameters": {
+        "url": "https://n8n-barbearia-api.yjrtgj.easypanel.host/servicos",
+        "sendHeaders": true,
+        "parametersHeaders": {
+          "values": [
+            {
+              "name": "x-api-key",
+              "valueProvider": "fieldValue",
+              "value": "={{ $('Dados').item.json.barbearia_api_key }}"
+            }
+          ]
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolHttpRequest",
+      "typeVersion": 1.1,
+      "position": [
+        288,
+        752
+      ],
+      "id": "697c3ebf-baca-42cf-88f0-a150f1506f34",
+      "name": "conf_age"
+    },
+    {
+      "parameters": {
+        "url": "https://n8n-barbearia-api.yjrtgj.easypanel.host/servicos",
+        "sendHeaders": true,
+        "parametersHeaders": {
+          "values": [
+            {
+              "name": "x-api-key",
+              "valueProvider": "fieldValue",
+              "value": "={{ $('Dados').item.json.barbearia_api_key }}"
+            }
+          ]
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolHttpRequest",
+      "typeVersion": 1.1,
+      "position": [
+        0,
+        64
+      ],
+      "id": "d2d0208c-06c8-4f9a-aed9-96083d3a8772",
+      "name": "conf_age1"
+    },
+    {
+      "parameters": {
+        "url": "https://n8n-barbearia-api.yjrtgj.easypanel.host/horarios-disponiveis?data={data}&servico={servico}&barbeiro={barbeiro}",
+        "sendHeaders": true,
+        "parametersHeaders": {
+          "values": [
+            {
+              "name": "x-api-key",
+              "valueProvider": "fieldValue",
+              "value": "={{ $('Dados').item.json.barbearia_api_key }}"
+            }
+          ]
+        },
+        "placeholderDefinitions": {
+          "values": [
+            {
+              "name": "data",
+              "description": "Data no formato YYYY-MM-DD, ex: 2026-04-21",
+              "type": "string"
+            },
+            {
+              "name": "servico",
+              "description": "ID do serviço: corte, barba, corte_barba ou sobrancelha",
+              "type": "string"
+            },
+            {
+              "name": "barbeiro",
+              "description": "Nome do barbeiro: Pedro ou Lucas",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolHttpRequest",
+      "typeVersion": 1.1,
+      "position": [
+        112,
+        768
+      ],
+      "id": "7c4abd18-8561-40ac-832d-f91d358a3df4",
+      "name": "conf_hora"
+    },
+    {
+      "parameters": {
+        "url": "https://n8n-barbearia-api.yjrtgj.easypanel.host/horarios-disponiveis?data={data}&servico={servico}&barbeiro={barbeiro}",
+        "sendHeaders": true,
+        "parametersHeaders": {
+          "values": [
+            {
+              "name": "x-api-key",
+              "valueProvider": "fieldValue",
+              "value": "={{ $('Dados').item.json.barbearia_api_key }}"
+            }
+          ]
+        },
+        "placeholderDefinitions": {
+          "values": [
+            {
+              "name": "data",
+              "description": "Data no formato YYYY-MM-DD, ex: 2026-04-21",
+              "type": "string"
+            },
+            {
+              "name": "servico",
+              "description": "ID do serviço: corte, barba, corte_barba ou sobrancelha",
+              "type": "string"
+            },
+            {
+              "name": "barbeiro",
+              "description": "Nome do barbeiro: Pedro ou Lucas",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolHttpRequest",
+      "typeVersion": 1.1,
+      "position": [
+        176,
+        96
+      ],
+      "id": "9f7fdcee-d700-416b-a4b6-0e96a5d002a5",
+      "name": "conf_hora1"
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Dados",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Dados": {
+      "main": [
+        [
+          {
+            "node": "Atalhos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Atalhos": {
+      "main": [
+        [
+          {
+            "node": "Filtro Texto",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Download Audio",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Mensagem Fallback",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Filtro Texto",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filtro Texto": {
+      "main": [
+        [
+          {
+            "node": "Mensage",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download Audio": {
+      "main": [
+        [
+          {
+            "node": "Audio Binário",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Audio Binário": {
+      "main": [
+        [
+          {
+            "node": "Transcrever Áudio",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Transcrever Áudio": {
+      "main": [
+        [
+          {
+            "node": "Áudio para Texto",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Mensagem Fallback",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Áudio para Texto": {
+      "main": [
+        [
+          {
+            "node": "Mensage",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mensage": {
+      "main": [
+        [
+          {
+            "node": "Verificar Estado",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Verificar Estado": {
+      "main": [
+        [
+          {
+            "node": "Caminho Estado",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Caminho Estado": {
+      "main": [
+        [
+          {
+            "node": "Horário Atendimento",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Horário Novo",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Horário Atendimento",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Horário Novo": {
+      "main": [
+        [
+          {
+            "node": "AI Agent Novo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Horário Atendimento": {
+      "main": [
+        [
+          {
+            "node": "AI Agent Atendimento",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent Novo": {
+      "main": [
+        [
+          {
+            "node": "Detectar JSON Agendamento (Novo)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Mensagem Fallback",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent Atendimento": {
+      "main": [
+        [
+          {
+            "node": "Detectar JSON Agendamento (Atend)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Mensagem Fallback",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Novo": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent Novo",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Atendimento": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent Atendimento",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Memória Redis Novo": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent Novo",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Memória Redis Atendimento": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent Atendimento",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Detectar JSON Agendamento (Novo)": {
+      "main": [
+        [
+          {
+            "node": "Extrair Dados Agendamento",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Uazapi View Mensage",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Detectar JSON Agendamento (Atend)": {
+      "main": [
+        [
+          {
+            "node": "Extrair Dados Agendamento",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Uazapi View Mensage1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extrair Dados Agendamento": {
+      "main": [
+        [
+          {
+            "node": "Criar Agendamento na API",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Criar Agendamento na API": {
+      "main": [
+        [
+          {
+            "node": "Agendamento OK?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Uazapi View Mensage2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Agendamento OK?": {
+      "main": [
+        [
+          {
+            "node": "Enviar Confirmação",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Uazapi View Mensage2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Enviar Confirmação": {
+      "main": [
+        [
+          {
+            "node": "Redis Agendado",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Marcar Lido (Conversa Novo)": {
+      "main": [
+        []
+      ]
+    },
+    "Enviar Resposta (Novo)": {
+      "main": [
+        [
+          {
+            "node": "Redis → Atendimento (Novo)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Uazapi Send Message": {
+      "main": [
+        []
+      ]
+    },
+    "Uazapi View Mensage": {
+      "main": [
+        [
+          {
+            "node": "Enviar Resposta (Novo)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Uazapi View Mensage1": {
+      "main": [
+        [
+          {
+            "node": "Enviar Resposta (Novo)1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Uazapi View Mensage2": {
+      "main": [
+        [
+          {
+            "node": "Uazapi Send Message3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "conf_age": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent Atendimento",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "conf_age1": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent Novo",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "conf_hora": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent Atendimento",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "conf_hora1": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent Novo",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {
+    "Webhook": [
+      {
+        "headers": {
+          "host": "n8n-n8n.yjrtgj.easypanel.host",
+          "user-agent": "uazapiGO-Webhook/1.0",
+          "content-length": "2486",
+          "accept-encoding": "gzip",
+          "content-type": "application/json",
+          "x-forwarded-for": "49.12.82.97",
+          "x-forwarded-host": "n8n-n8n.yjrtgj.easypanel.host",
+          "x-forwarded-port": "443",
+          "x-forwarded-proto": "https",
+          "x-forwarded-server": "eadfca2d0785",
+          "x-real-ip": "49.12.82.97"
+        },
+        "params": {},
+        "query": {},
+        "body": {
+          "BaseUrl": "https://n8n-api.uazapi.com",
+          "EventType": "messages",
+          "chat": {
+            "chatbot_agentResetMemoryAt": 0,
+            "chatbot_disableUntil": 0,
+            "chatbot_lastTriggerAt": 0,
+            "chatbot_lastTrigger_id": "",
+            "id": "radf3d4cb64b093",
+            "image": "",
+            "imagePreview": "https://pps.whatsapp.net/v/t61.24694-24/459208764_853781816603258_18156667155437657_n.jpg?stp=dst-jpg_s96x96_tt6&ccb=11-4&oh=01_Q5Aa4QENP10tqcIl5e0jT7fLvoBfcBhHjEeIw9N91zGcm6PIgQ&oe=69EBC75B&_nc_sid=5e03e0&_nc_cat=103",
+            "lead_assignedAttendant_id": "",
+            "lead_email": "",
+            "lead_field01": "",
+            "lead_field02": "",
+            "lead_field03": "",
+            "lead_field04": "",
+            "lead_field05": "",
+            "lead_field06": "",
+            "lead_field07": "",
+            "lead_field08": "",
+            "lead_field09": "",
+            "lead_field10": "",
+            "lead_field11": "",
+            "lead_field12": "",
+            "lead_field13": "",
+            "lead_field14": "",
+            "lead_field15": "",
+            "lead_field16": "",
+            "lead_field17": "",
+            "lead_field18": "",
+            "lead_field19": "",
+            "lead_field20": "",
+            "lead_fullName": "",
+            "lead_isTicketOpen": false,
+            "lead_kanbanOrder": 0,
+            "lead_name": "",
+            "lead_notes": "",
+            "lead_personalid": "",
+            "lead_status": "",
+            "lead_tags": [],
+            "name": "Joaquim Pereira",
+            "owner": "555182536937",
+            "phone": "+55 51 8253-6937",
+            "wa_archived": false,
+            "wa_chatid": "555182536937@s.whatsapp.net",
+            "wa_chatlid": "243679398744319@lid",
+            "wa_contactName": "",
+            "wa_ephemeralExpiration": 0,
+            "wa_fastid": "555182536937:555182536937",
+            "wa_isBlocked": false,
+            "wa_isGroup": false,
+            "wa_isGroup_admin": false,
+            "wa_isGroup_announce": false,
+            "wa_isGroup_community": false,
+            "wa_isGroup_member": false,
+            "wa_isPinned": true,
+            "wa_label": [],
+            "wa_lastMessageSender": "555182536937@s.whatsapp.net",
+            "wa_lastMessageTextVote": "Oi",
+            "wa_lastMessageType": "Conversation",
+            "wa_lastMsgTimestamp": 1776372533000,
+            "wa_muteEndTime": 0,
+            "wa_name": "Joaquim Pereira",
+            "wa_notes": "",
+            "wa_unreadCount": 0
+          },
+          "chatSource": "updated",
+          "instanceName": "n8n-api",
+          "message": {
+            "buttonOrListid": "",
+            "chatid": "555182536937@s.whatsapp.net",
+            "chatlid": "",
+            "content": "Oi",
+            "convertOptions": "",
+            "edited": "",
+            "fromMe": true,
+            "groupName": "",
+            "id": "555182536937:3EB0F1DC01CA8DE965A6DB",
+            "isGroup": false,
+            "mediaType": "",
+            "messageTimestamp": 1776372533000,
+            "messageType": "Conversation",
+            "messageid": "3EB0F1DC01CA8DE965A6DB",
+            "owner": "555182536937",
+            "pinned": false,
+            "quoted": "",
+            "reaction": "",
+            "sender": "555182536937@s.whatsapp.net",
+            "senderName": "Joaquim Pereira",
+            "sender_lid": "243679398744319@lid",
+            "sender_pn": "555182536937@s.whatsapp.net",
+            "source": "web",
+            "status": "",
+            "text": "Queria mudar meu horario para as 13h pode ser?",
+            "track_id": "",
+            "track_source": "",
+            "type": "text",
+            "vote": "",
+            "wasSentByApi": false
+          },
+          "owner": "555182536937",
+          "token": "b11c8c99-7e6d-4c19-b3e6-0fa8601f5fae"
+        },
+        "webhookUrl": "https://n8n-n8n.yjrtgj.easypanel.host/webhook-test/barbearia-webhook",
+        "executionMode": "test"
+      }
+    ]
+  },
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "5945473066b6f34b0c95bbf0e16cbe92338d6865a132e4192cff1816954f4d99"
+  }
+}
